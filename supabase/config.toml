@@ -1,0 +1,7 @@
+project_id = "ikbhungaotbjsjmbhnfe"
+
+[functions.create-demo-worker-account]
+verify_jwt = false
+
+[functions.ensure-demo-staff]
+verify_jwt = false

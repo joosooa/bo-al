@@ -1,0 +1,248 @@
+/* stylelint-disable */
+@import url('//fonts.googleapis.com/earlyaccess/notosanskr.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bo-al Design System - Soft UI Style */
+
+@layer base {
+  :root {
+    /* Bo-al Primary Colors */
+    --primary: 213 82% 73%; /* #80B2F2 */
+    --primary-foreground: 0 0% 100%;
+    
+    /* Background Colors */
+    --background: 0 0% 100%; /* #FFFFFF */
+    --background-light: 210 17% 97%; /* #f6f7f8 */
+    --foreground: 220 15% 15%;
+
+    /* Card Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    /* Popover Colors */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Secondary Colors */
+    --secondary: 220 10% 96%;
+    --secondary-foreground: 0 0% 28%;
+
+    /* Muted Colors */
+    --muted: 220 10% 96%;
+    --muted-foreground: 215 16% 47%; /* #637388 */
+
+    /* Accent Colors */
+    --accent: 213 82% 73%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive/Error Colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 0%;
+
+    /* Social Login Colors */
+    --kakao: 51 100% 50%;
+    --naver: 145 97% 39%;
+
+    /* Border and Input */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 213 82% 73%;
+
+    /* Radius - Soft UI uses larger radius */
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 213 82% 73%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 220 10% 95%;
+    --sidebar-accent-foreground: 220 15% 15%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 213 82% 73%;
+
+    /* Pastel label palette (Bo-al friendly) */
+    --pastel-pink: 340 55% 85%;
+    --pastel-mint: 160 45% 82%;
+    --pastel-yellow: 45 70% 84%;
+    --pastel-purple: 260 50% 86%;
+  }
+
+  .dark {
+    /* Dark mode - Background Dark #111821 */
+    --background: 216 24% 10%; /* #111821 */
+    --background-light: 216 24% 15%;
+    --foreground: 0 0% 95%;
+
+    --card: 216 22% 14%; /* #1c2633 */
+    --card-foreground: 0 0% 95%;
+
+    --popover: 216 22% 14%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 213 82% 73%;
+    --primary-foreground: 220 15% 15%;
+
+    --secondary: 217 19% 27%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 217 19% 27%;
+    --muted-foreground: 215 16% 65%;
+
+    --accent: 213 82% 73%;
+    --accent-foreground: 220 15% 15%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 217 19% 27%;
+    --input: 217 19% 27%;
+    --ring: 213 82% 73%;
+
+    --sidebar-background: 216 24% 10%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 213 82% 73%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 217 19% 27%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 217 19% 27%;
+    --sidebar-ring: 213 82% 73%;
+
+    /* Pastel label palette (dark mode tuned) */
+    --pastel-pink: 340 45% 35%;
+    --pastel-mint: 160 35% 30%;
+    --pastel-yellow: 45 45% 32%;
+    --pastel-purple: 260 35% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  /* Typography - Noto Sans KR for all text */
+  h1, h2, .font-display {
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+}
+
+@layer components {
+  /* Soft UI Shadow Effects */
+  .soft-shadow {
+    box-shadow: 0 4px 20px rgba(131, 179, 241, 0.1);
+  }
+  
+  .soft-shadow-lg {
+    box-shadow: 0 8px 30px rgba(131, 179, 241, 0.15);
+  }
+
+  /* Soft Glow Effect for Splash Screen */
+  .soft-glow {
+    filter: blur(80px);
+    background: radial-gradient(circle, rgba(128, 178, 242, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+  }
+
+  /* Primary Button Shadow */
+  .shadow-primary-glow {
+    box-shadow: 0 8px 20px rgba(128, 178, 242, 0.25);
+  }
+
+  /* Card Hover Effect */
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+  
+  .card-hover:hover {
+    @apply border-primary;
+    box-shadow: 0 4px 20px rgba(131, 179, 241, 0.15);
+  }
+
+  /* Mobile Safe Area */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Glass Effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+  
+  .dark .glass {
+    @apply bg-background/80;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
